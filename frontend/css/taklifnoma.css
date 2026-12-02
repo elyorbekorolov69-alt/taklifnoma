@@ -215,6 +215,17 @@ body.open #ochish, body.open #intro::after { opacity: 0; pointer-events: none; }
 body.open #intro .l { transform: translateX(-100%); }
 body.open #intro .r { transform: translateX(100%); }
 
+/* ---------- XO'P ochilish yozuvi (js/xop.js) ---------- */
+#xop {
+  position: absolute; inset: 0; z-index: 3; overflow: hidden; cursor: pointer;
+  background: rgba(246, 236, 217, .9);
+  transition: opacity .6s ease;
+}
+#xop canvas { position: absolute; left: 0; top: 0; display: block; transform: translateY(100vh); will-change: transform; }
+#xop.ketdi { opacity: 0; pointer-events: none; }
+body.xop-bor #ochish, body.xop-bor #intro::after { opacity: 0; pointer-events: none; }
+body.open #xop { display: none; }
+
 .xato { text-align: center; padding: 40vh 24px 0; font-size: 22px; color: var(--matn); }
 
 @media (prefers-reduced-motion: reduce) {
