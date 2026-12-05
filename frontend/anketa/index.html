@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>O'quv markazi uchun sayt — so'rovnoma</title>
+<meta name="theme-color" content="#070b17">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b17;--card:#0f1630;--line:#222c50;--tx:#eef1fb;--mut:#98a3c7;--a:#6d8bff;--b:#38e1c6;--err:#ff7b8a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5;min-height:100vh;
+background-image:radial-gradient(700px 420px at 85% -5%,#2a3a8c66,transparent),radial-gradient(600px 400px at -10% 30%,#0d6b6044,transparent)}
+.wrap{max-width:680px;margin:0 auto;padding:16px 18px 140px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.brand{font-family:Unbounded,sans-serif;font-size:13px;font-weight:700}
+.brand span{color:var(--b)}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.lang button{background:0;border:0;color:var(--mut);padding:7px 14px;font:700 12px Manrope,sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--a);color:#fff}
+h1{font:700 clamp(25px,7vw,38px)/1.2 Unbounded,sans-serif;margin:34px 0 14px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font:700 21px/1.3 Unbounded,sans-serif;margin-bottom:18px}
+p.sub{color:var(--mut)}
+.facts{display:grid;gap:10px;margin:26px 0}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.fact b{display:block}.fact small{color:var(--mut)}
+.bar{height:5px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--b));transition:width .35s}
+.stepn{color:var(--mut);font-size:13px;margin-bottom:20px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+.q>label,.q>.t{display:block;font-weight:700;margin-bottom:12px}
+.num{color:var(--b);margin-right:6px}
+input[type=text],input[type=tel],textarea{width:100%;background:#090f23;border:1px solid var(--line);border-radius:12px;color:var(--tx);font:500 16px Manrope,sans-serif;padding:13px 14px;outline:0}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--a);box-shadow:0 0 0 3px #6d8bff33}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#090f23;color:var(--tx);border-radius:12px;padding:10px 14px;font:500 14px Manrope,sans-serif;cursor:pointer;transition:.15s}
+.chip[aria-pressed=true]{border-color:var(--a);background:#6d8bff2e;box-shadow:inset 0 0 0 1px var(--a)}
+.add{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left}
+.add small{color:var(--b);font-weight:700;white-space:nowrap}
+.q.bad{border-color:var(--err)}
+.msg{color:var(--err);margin:6px 0;min-height:22px;font-size:14px}
+button:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+.dock{position:fixed;left:0;right:0;bottom:0;background:#0a1022f2;backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 18px calc(12px + env(safe-area-inset-bottom))}
+.dock>div{max-width:644px;margin:0 auto}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px;font-size:13px;color:var(--mut)}
+.total b{font:700 17px Unbounded,sans-serif;color:var(--tx)}
+.nav{display:flex;gap:10px}
+.btn{flex:1;border:0;border-radius:13px;padding:15px;font:700 15px Manrope,sans-serif;cursor:pointer;background:linear-gradient(90deg,var(--a),#4f6ef5);color:#fff;text-align:center;text-decoration:none;display:block}
+.btn.ghost{flex:0 0 34%;background:0;border:1px solid var(--line);color:var(--tx)}
+.btn:disabled{opacity:.55}
+.fade{animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.hp{position:absolute;left:-9999px}
+.sum{white-space:pre-wrap;font-size:14px;color:var(--mut);background:#090f23;border-radius:12px;padding:14px;margin:14px 0;max-height:300px;overflow:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand">ELYORBEK<span> · WEB</span></div>
+<div class="lang"><button data-l="0">UZ</button><button data-l="1">RU</button></div></header>
+<main id="app"></main>
+<input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+</div>
+<div class="dock"><div><div class="total" id="total"></div><div class="nav" id="nav"></div></div></div>
+<script>
+// Apps Script "web app" havolasini shu yerga qo'ying (README ga qarang). Token bu yerga YOZILMAYDI.
+const ENDPOINT = "";
+const TG_USER = "Urolov20_05";
+const D = {"base": 1500000, "steps": [{"t": ["Markazingiz haqida", "О вашем центре"], "q": [{"k": "name", "t": "text", "l": ["O'quv markazingiz nomi", "Название учебного центра"], "o": [], "r": true}, {"k": "person", "t": "text", "l": ["Ismingiz va lavozimingiz", "Ваше имя и должность"], "o": [], "r": true}, {"k": "phone", "t": "tel", "l": ["Telefon raqam yoki Telegram", "Телефон или Telegram"], "o": [], "r": true}, {"k": "address", "t": "text", "l": ["Manzil va mo'ljal", "Адрес и ориентир"], "o": [], "r": false}, {"k": "age", "t": "one", "l": ["Markaz qachondan beri ishlaydi?", "Как давно работает центр?"], "o": [["Yangi ochilyapti", "Только открывается"], ["1 yilgacha", "До 1 года"], ["1–3 yil", "1–3 года"], ["3 yildan ko'p", "Более 3 лет"]], "r": false}, {"k": "students", "t": "one", "l": ["Hozir nechta o'quvchi o'qiydi?", "Сколько сейчас учеников?"], "o": [["50 gacha", "До 50"], ["50–150", "50–150"], ["150–400", "150–400"], ["400 dan ko'p", "Более 400"]], "r": false}]}, {"t": ["Kurslar va jamoa", "Курсы и команда"], "q": [{"k": "subjects", "t": "many", "l": ["Qaysi kurslar bor?", "Какие курсы есть?"], "o": [["Ingliz tili", "Английский"], ["Rus tili", "Русский язык"], ["Matematika", "Математика"], ["Ona tili va adabiyot", "Узбекский язык и литература"], ["Tarix", "История"], ["Biologiya / Kimyo", "Биология / Химия"], ["Fizika", "Физика"], ["IT / dasturlash", "IT / программирование"], ["Mental arifmetika", "Ментальная арифметика"], ["Boshqa", "Другое"]], "r": false}, {"k": "ages", "t": "many", "l": ["Kimlar uchun?", "Для кого?"], "o": [["Bog'cha yoshi", "Дошкольники"], ["1–4-sinf", "1–4 классы"], ["5–9-sinf", "5–9 классы"], ["Abituriyentlar", "Абитуриенты"], ["Kattalar", "Взрослые"]], "r": false}, {"k": "showprice", "t": "one", "l": ["Kurs narxlari saytda ko'rinsinmi?", "Показывать цены курсов на сайте?"], "o": [["Ha", "Да"], ["Yo'q", "Нет"], ["Faqat so'raganlarga", "Только по запросу"]], "r": false}, {"k": "teachers", "t": "one", "l": ["Nechta o'qituvchi bor?", "Сколько преподавателей?"], "o": [["1–3", "1–3"], ["4–10", "4–10"], ["10 dan ko'p", "Более 10"]], "r": false}, {"k": "wins", "t": "area", "l": ["Eng katta yutuqlaringiz (IELTS, sertifikat, o'qishga kirganlar)", "Главные достижения (IELTS, сертификаты, поступившие)"], "o": [], "r": false}]}, {"t": ["Maqsad", "Цели"], "q": [{"k": "goal", "t": "many", "l": ["Saytdan nima kutasiz?", "Чего вы ждёте от сайта?"], "o": [["Yangi o'quvchi arizalari", "Новые заявки"], ["Ishonch va obro'", "Доверие и репутация"], ["Kurslar haqida ma'lumot", "Информация о курсах"], ["Natijalarni ko'rsatish", "Показать результаты"], ["Telefonga javob berishni kamaytirish", "Меньше звонков с вопросами"]], "r": false}, {"k": "source", "t": "many", "l": ["O'quvchilar hozir qayerdan keladi?", "Откуда сейчас приходят ученики?"], "o": [["Tanish-bilish", "Знакомые"], ["Instagram", "Instagram"], ["Telegram", "Telegram"], ["Banner / varaqa", "Баннеры / листовки"], ["Maktablar orqali", "Через школы"]], "r": false}, {"k": "pain", "t": "area", "l": ["Hozir eng katta muammoingiz nima?", "Какая сейчас главная проблема?"], "o": [], "r": false}, {"k": "links", "t": "text", "l": ["Instagram, Telegram yoki eski sayt havolasi", "Ссылка на Instagram, Telegram или старый сайт"], "o": [], "r": false}]}, {"t": ["Dizayn va materiallar", "Дизайн и материалы"], "q": [{"k": "style", "t": "one", "l": ["Qaysi uslub yoqadi?", "Какой стиль нравится?"], "o": [["To'q va premium", "Тёмный премиальный"], ["Oq va toza", "Светлый и чистый"], ["Yorqin va quvnoq", "Яркий и весёлый"], ["Rasmiy va jiddiy", "Строгий деловой"], ["O'zingiz tanlang", "На ваше усмотрение"]], "r": false}, {"k": "colors", "t": "text", "l": ["Markazingiz ranglari", "Фирменные цвета центра"], "o": [], "r": false}, {"k": "logo", "t": "one", "l": ["Logotipingiz bormi?", "Есть ли логотип?"], "o": [["Ha, bor", "Да"], ["Bor, lekin yangilash kerak", "Есть, но нужно обновить"], ["Yo'q", "Нет"]], "r": false}, {"k": "media", "t": "one", "l": ["Markazdan sifatli rasm va videolar bormi?", "Есть ли качественные фото и видео?"], "o": [["Yetarli", "Достаточно"], ["Ozgina", "Немного"], ["Yo'q", "Нет"]], "r": false}, {"k": "likes", "t": "text", "l": ["Sizga yoqqan biror sayt (havola)", "Сайт, который вам нравится (ссылка)"], "o": [], "r": false}, {"k": "sections", "t": "many", "l": ["Saytda qaysi bo'limlar bo'lsin?", "Какие разделы нужны?"], "o": [["Bosh sahifa", "Главная"], ["Biz haqimizda", "О нас"], ["Kurslar", "Курсы"], ["O'qituvchilar", "Преподаватели"], ["Natijalar", "Результаты"], ["Fikrlar", "Отзывы"], ["Savol-javob", "Вопросы и ответы"], ["Aloqa va xarita", "Контакты и карта"]], "r": false}]}, {"t": ["Qo'shimcha imkoniyatlar", "Дополнительные возможности"], "q": [{"k": "addons", "t": "addons", "l": ["Kerakli xizmatlarni belgilang. Har biri alohida to'lanadi.", "Отметьте нужные услуги. Каждая оплачивается отдельно."], "o": [], "r": false}]}, {"t": ["Muddat va kelishuv", "Сроки и условия"], "q": [{"k": "when", "t": "one", "l": ["Sayt qachon kerak?", "Когда нужен сайт?"], "o": [["Shu hafta", "На этой неделе"], ["2 hafta ichida", "В течение 2 недель"], ["1 oy ichida", "В течение месяца"], ["Shoshilinch emas", "Не срочно"]], "r": false}, {"k": "budget", "t": "one", "l": ["Taxminiy byudjetingiz", "Примерный бюджет"], "o": [["1,5–2,5 mln so'm", "1,5–2,5 млн сум"], ["2,5–4 mln so'm", "2,5–4 млн сум"], ["4–7 mln so'm", "4–7 млн сум"], ["7 mln dan yuqori", "Более 7 млн"], ["Maslahatlashamiz", "Обсудим"]], "r": false}, {"k": "domain", "t": "one", "l": ["Domen (masalan, markaz.uz) bormi?", "Есть ли домен (например, center.uz)?"], "o": [["Bor", "Есть"], ["Yo'q, olib bering", "Нет, помогите купить"], ["Bu nima, tushuntiring", "Что это, объясните"]], "r": false}, {"k": "support", "t": "one", "l": ["Sayt topshirilgach, oylik xizmat kerakmi? (150 000 so'mdan)", "Нужно ли ежемесячное обслуживание? (от 150 000 сум)"], "o": [["Ha", "Да"], ["Yo'q", "Нет"], ["Keyin hal qilaman", "Решу позже"]], "r": false}, {"k": "note", "t": "area", "l": ["Yana nima demoqchisiz?", "Что ещё хотите добавить?"], "o": [], "r": false}]}], "addons": [[400000, "Qo'shimcha sahifalar (kurs va o'qituvchilar alohida)", "Дополнительные страницы (курсы, преподаватели)"], [300000, "Ikki tilli sayt (o'zbek + rus)", "Двуязычный сайт (узб. + рус.)"], [200000, "O'qituvchilar bo'limi", "Раздел преподавателей"], [200000, "Natijalar va sertifikatlar galereyasi", "Галерея результатов и сертификатов"], [150000, "Ota-onalar va o'quvchilar fikri", "Отзывы родителей и учеников"], [200000, "Dars jadvali", "Расписание занятий"], [300000, "Arizalar jadvali (Google Sheets'da ro'yxat)", "Учёт заявок в Google Sheets"], [500000, "Onlayn daraja aniqlash testi", "Онлайн-тест на уровень"], [500000, "Premium animatsiyalar va effektlar", "Премиальные анимации и эффекты"], [300000, "Google va Yandex xaritada topilish, SEO", "SEO, Google и Яндекс карты"], [300000, "Logotip", "Логотип"], [250000, "Sayt matnlarini yozib berish", "Написание текстов"], [800000, "Telegram bot (ariza, jadval, eslatma)", "Telegram-бот (заявки, расписание, напоминания)"], [1000000, "AI maslahatchi (savollarga javob beradi)", "AI-консультант (отвечает на вопросы)"], [1200000, "Boshqaruv paneli (o'zingiz tahrirlaysiz)", "Панель управления (редактируете сами)"], [1500000, "Onlayn to'lov (Click / Payme)", "Онлайн-оплата (Click / Payme)"]]};
+const T = {
+ h1:["Markazingiz uchun <em>o'quvchi olib keladigan</em> sayt","Сайт, который <em>приводит учеников</em> в ваш центр"],
+ sub:["Savollarga javob bering. 5–7 daqiqa ketadi, javoblaringiz asosida sayt tayyorlaymiz.","Ответьте на вопросы. Это займёт 5–7 минут, и мы сделаем сайт по вашим ответам."],
+ f:[[["Asosiy sayt","Базовый сайт"],["Telefonga mos 1 sahifa, kurslar, aloqa va ariza shakli","Одна адаптивная страница, курсы, контакты и форма заявки"]],
+    [["Faqat kerakligiga to'laysiz","Платите только за нужное"],["Qo'shimcha imkoniyatlarni o'zingiz tanlaysiz","Дополнительные функции выбираете сами"]],
+    [["Narx darhol ko'rinadi","Цена видна сразу"],["Pastda taxminiy summa hisoblanib boradi","Внизу считается примерная сумма"]]],
+ start:["Boshlash","Начать"],next:["Keyingisi","Далее"],back:["Orqaga","Назад"],send:["Yuborish","Отправить"],wait:["Yuborilmoqda…","Отправка…"],
+ step:["Qadam","Шаг"],price:["Taxminiy narx","Примерная цена"],
+ req:["Iltimos, belgilangan maydonlarni to'ldiring.","Пожалуйста, заполните отмеченные поля."],
+ checkH:["Tekshirib, yuboring","Проверьте и отправьте"],
+ checkS:["Narx taxminiy. Yakuniy narx va muddat suhbatdan keyin kelishiladi. Domen va hosting alohida to'lanadi.","Цена примерная. Итог и сроки согласуются после беседы. Домен и хостинг оплачиваются отдельно."],
+ okH:["Rahmat! Javoblar yuborildi","Спасибо! Ответы отправлены"],
+ okS:["Tez orada siz bilan bog'lanamiz.","Мы скоро свяжемся с вами."],
+ manH:["Oxirgi qadam: Telegram orqali yuboring","Последний шаг: отправьте через Telegram"],
+ manS:["Javoblarni nusxalang, Telegramni oching va xabarga qo'yib yuboring.","Скопируйте ответы, откройте Telegram и вставьте их в сообщение."],
+ copy:["Nusxalash","Скопировать"],copied:["Nusxalandi ✓","Скопировано ✓"],open:["Telegramni ochish","Открыть Telegram"]
+};
+const KEY="anketa-v1";
+let S={lang:0,step:-1,a:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=s=>document.querySelector(s), app=$("#app"), L=x=>x[S.lang], N=D.steps.length;
+const money=n=>n.toLocaleString("ru-RU").replace(/ /g," ")+(S.lang?" сум":" so'm");
+const sum=()=>D.base+(S.a.addons||[]).reduce((s,i)=>s+D.addons[i][0],0);
+const el=(tag,props={},...kids)=>{const e=document.createElement(tag);for(const[k,v]of Object.entries(props)){if(k.startsWith("on"))e[k]=v;else if(k in e&&k!=="list")e[k]=v;else e.setAttribute(k,v)}e.append(...kids);return e};
+
+function field(q,n){
+ const box=el("div",{className:"q",id:"q-"+q.k});
+ const title=[el("span",{className:"num"},n+"."),L(q.l)+(q.r?" *":"")];
+ if(["text","tel","area"].includes(q.t)){
+  box.append(el("label",{htmlFor:"f-"+q.k},...title));
+  box.append(el(q.t==="area"?"textarea":"input",{id:"f-"+q.k,...(q.t!=="area"?{type:q.t}:{}),maxLength:q.t==="area"?600:150,value:S.a[q.k]||"",
+   oninput:e=>{S.a[q.k]=e.target.value;box.classList.remove("bad");save()}}));
+  return box;
+ }
+ box.append(el("div",{className:"t"},...title));
+ const wrap=el("div",{className:"opts"});
+ const add=q.t==="addons", opts=add?D.addons.map(a=>[a[1],a[2]]):q.o;
+ opts.forEach((o,i)=>{
+  const on=()=>q.t==="one"?S.a[q.k]===i:(S.a[q.k]||[]).includes(i);
+  const b=el("button",{type:"button",className:"chip"+(add?" add":"")});
+  b.append(el("span",{},L(o)));
+  if(add)b.append(el("small",{},"+"+money(D.addons[i][0])));
+  b.setAttribute("aria-pressed",on());
+  b.onclick=()=>{
+   if(q.t==="one")S.a[q.k]=on()?undefined:i;
+   else{const s=new Set(S.a[q.k]||[]);s.has(i)?s.delete(i):s.add(i);S.a[q.k]=[...s].sort((x,y)=>x-y)}
+   [...wrap.children].forEach((c,j)=>c.setAttribute("aria-pressed",q.t==="one"?S.a[q.k]===j:(S.a[q.k]||[]).includes(j)));
+   save();total();
+  };
+  wrap.append(b);
+ });
+ box.append(wrap);return box;
+}
+
+// Hisobot doim o'zbekcha: uni sayt yasovchi o'qiydi.
+function report(){
+ let out="🆕 YANGI SO'ROVNOMA\nMijoz tili: "+(S.lang?"rus":"o'zbek")+"\n",n=0;
+ for(const st of D.steps){
+  out+="\n— "+st.t[0].toUpperCase()+" —\n";
+  for(const q of st.q){
+   n++;let v=S.a[q.k];
+   if(q.t==="addons")v=(v||[]).map(i=>"\n  + "+D.addons[i][1]+" ("+D.addons[i][0].toLocaleString("ru-RU")+")").join("");
+   else if(q.t==="one")v=v==null?"":q.o[v][0];
+   else if(q.t==="many")v=(v||[]).map(i=>q.o[i][0]).join(", ");
+   out+=n+". "+(q.t==="addons"?"Qo'shimcha xizmatlar":q.l[0])+": "+(String(v||"").trim()||"—")+"\n";
+  }
+ }
+ return out+"\n💰 TAXMINIY NARX: "+sum().toLocaleString("ru-RU")+" so'm (asosiy "+D.base.toLocaleString("ru-RU")+")";
+}
+
+function total(){$("#total").replaceChildren(el("span",{},L(T.price)),el("b",{},money(sum())))}
+const btn=(text,fn,ghost)=>el("button",{type:"button",className:"btn"+(ghost?" ghost":""),onclick:fn},text);
+function go(n){S.step=n;save();render();scrollTo(0,0)}
+const missing=i=>D.steps[i].q.filter(q=>q.r&&!String(S.a[q.k]||"").trim());
+
+function render(){
+ document.documentElement.lang=S.lang?"ru":"uz";
+ document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.l===S.lang));
+ const nav=$("#nav");nav.replaceChildren();const page=el("div",{className:"fade"});total();
+ if(S.step<0){
+  page.append(el("h1",{innerHTML:L(T.h1)}),el("p",{className:"sub"},L(T.sub)));
+  const f=el("div",{className:"facts"});
+  T.f.forEach((x,i)=>f.append(el("div",{className:"fact"},el("b",{},L(x[0])+(i?"":" — "+money(D.base))),el("small",{},L(x[1])))));
+  page.append(f);nav.append(btn(L(T.start),()=>go(0)));
+ }else if(S.step<N){
+  const st=D.steps[S.step];let n=D.steps.slice(0,S.step).reduce((s,x)=>s+x.q.length,0);
+  page.append(el("div",{className:"bar"},el("i",{style:"width:"+(S.step+1)/(N+1)*100+"%"})),el("div",{className:"stepn"},L(T.step)+" "+(S.step+1)+" / "+N),el("h2",{},L(st.t)));
+  st.q.forEach(q=>page.append(field(q,++n)));
+  const msg=el("div",{className:"msg",role:"alert"});page.append(msg);
+  nav.append(btn(L(T.back),()=>go(S.step-1),true),btn(L(T.next),()=>{
+   const m=missing(S.step);
+   if(m.length){m.forEach(q=>$("#q-"+q.k).classList.add("bad"));msg.textContent=L(T.req);$("#q-"+m[0].k).scrollIntoView({block:"center"});return}
+   go(S.step+1)}));
+ }else{
+  page.append(el("h2",{},L(T.checkH)),el("p",{className:"sub"},L(T.checkS)),el("div",{className:"sum"},report()));
+  const send=btn(L(T.send),async()=>{
+   const i=D.steps.findIndex((_,i)=>missing(i).length);if(i>=0)return go(i);
+   if($("#hp").value)return;
+   if(!ENDPOINT)return manual();
+   send.disabled=true;send.textContent=L(T.wait);
+   try{
+    const r=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({text:report()}),signal:AbortSignal.timeout(20000)});
+    if(!(await r.json()).ok)throw 0;
+    done();
+   }catch(e){manual()}
+  });
+  nav.append(btn(L(T.back),()=>go(N-1),true),send);
+ }
+ app.replaceChildren(page);
+}
+function done(){
+ const text=L(T.okH),sub=L(T.okS);S.a={};S.step=-1;save();
+ app.replaceChildren(el("div",{className:"fade"},el("h1",{},"✅ "+text),el("p",{className:"sub"},sub)));
+ $("#nav").replaceChildren();$("#total").replaceChildren();scrollTo(0,0);
+}
+function manual(){
+ const text=report();
+ const copy=btn(L(T.copy),async()=>{
+  try{await navigator.clipboard.writeText(text)}catch(e){const r=document.createRange();r.selectNodeContents($(".sum"));getSelection().removeAllRanges();getSelection().addRange(r);document.execCommand("copy")}
+  copy.textContent=L(T.copied)});
+ app.replaceChildren(el("div",{className:"fade"},el("h2",{},L(T.manH)),el("p",{className:"sub"},L(T.manS)),el("div",{className:"sum"},text)));
+ $("#nav").replaceChildren(copy,el("a",{className:"btn",href:"https://t.me/"+TG_USER,target:"_blank",rel:"noopener"},L(T.open)));scrollTo(0,0);
+}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{S.lang=+b.dataset.l;save();render()});
+render();
+</script>
+</body>
+</html>
